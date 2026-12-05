@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FF Diamond Top-Up Nepal</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #334155;
+      --primary: #38bdf8;
+      --accent: #22c55e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 20px 15px 40px;
+    }
+
+    .container {
+      max-width: 750px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      margin: 22px 0 12px;
+      color: #e2e8f0;
+      border-left: 4px solid var(--primary);
+      padding-left: 10px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+    }
+
+    .pack-card {
+      background: var(--card);
+      border: 2px solid transparent;
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pack-card:hover {
+      background: var(--card-hover);
+      transform: translateY(-2px);
+    }
+
+    .pack-card.selected {
+      border-color: var(--primary);
+      background: #1e3a5f;
+    }
+
+    .pack-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .pack-bonus {
+      font-size: 0.8rem;
+      color: #38bdf8;
+      margin-bottom: 10px;
+    }
+
+    .pack-price {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.98rem;
+    }
+
+    .price-table-wrap {
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid #334155;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid #334155;
+    }
+
+    th {
+      color: var(--primary);
+      background: #0f172a;
+      font-weight: 600;
+    }
+
+    td.price-col {
+      color: var(--accent);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .order-box {
+      background: var(--card);
+      padding: 20px;
+      border-radius: 14px;
+      margin-top: 28px;
+      border: 1px solid #334155;
+    }
+
+    .order-box h2 {
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .selected-summary {
+      background: #0f172a;
+      padding: 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+      border-left: 3px solid var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .topup-price-badge {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      flex: 1;
+      min-width: 180px;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .btn-whatsapp {
+      background: #25D366;
+      color: #052e16;
+    }
+
+    .btn-copy {
+      background: #334155;
+      color: #f8fafc;
+    }
+
+    .custom-note {
+      background: rgba(250, 204, 21, 0.1);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: #fde047;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      text-align: center;
+      margin-top: 18px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>💎 FF Diamond Top-Up Nepal</h1>
+    <div class="badge">🇳🇵 Fast Service Available All Over Nepal</div>
+    <p>Select a pack below, check the top-up price, enter your UID, and order via WhatsApp!</p>
+  </header>
+
+  <div class="section-title">Diamond Packs</div>
+  <div class="grid" id="diamond-grid"></div>
+
+  <div class="section-title">Memberships</div>
+  <div class="grid" id="membership-grid"></div>
+
+  <div class="section-title">Top-Up Price List (NPR)</div>
+  <div class="price-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Pack / Membership</th>
+          <th>Details</th>
+          <th>Top-Up Price</th>
+        </tr>
+      </thead>
+      <tbody id="price-table-body"></tbody>
+    </table>
+  </div>
+
+  <div class="order-box">
+    <h2>Complete Your Order</h2>
+
+    <div class="selected-summary" id="selected-display">
+      <div>Selected Pack: <strong>None (Tap a pack above)</strong></div>
+      <div class="topup-price-badge" id="topup-price-display">Top-Up Price: Rs. 0</div>
+    </div>
+
+    <div class="form-group">
+      <label for="uid">Free Fire Player UID *</label>
+      <input type="number" id="uid" placeholder="e.g. 1234567890" required />
+    </div>
+
+    <div class="form-group">
+      <label for="ign">In-Game Name (Optional)</label>
+      <input type="text" id="ign" placeholder="Your nickname in game" />
+    </div>
+
+    <div class="form-group">
+      <label for="payment">Payment Method</label>
+      <select id="payment">
+        <option value="eSewa">eSewa</option>
+        <option value="Khalti">Khalti</option>
+      </select>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn-whatsapp" onclick="orderWhatsApp()">💬 Order via WhatsApp</button>
+      <button class="btn-copy" onclick="copyOrder()">📋 Copy Order Details</button>
+    </div>
+
+    <div class="custom-note">
+      <strong>Note:</strong> If you want to pay with other payment methods, please ask me on WhatsApp!
+    </div>
+  </div>
+</div>
+
+<script>
+  // Seller WhatsApp Number with Nepal Country Code (977)
+  const SELLER_WHATSAPP = "9779767417628";
+
+  const diamondPacks = [
+    { name: "50 Diamonds", bonus: "Standard Pack", price: "Rs. 55 – Rs. 65" },
+    { name: "115 Diamonds", bonus: "100 + 15 Bonus", price: "Rs. 100 – Rs. 140" },
+    { name: "240 Diamonds", bonus: "210 + 30 Bonus", price: "Rs. 200 – Rs. 270" },
+    { name: "355 Diamonds", bonus: "Standard Pack", price: "Rs. 300 – Rs. 340" },
+    { name: "480 Diamonds", bonus: "Standard Pack", price: "Rs. 400 – Rs. 450" },
+    { name: "610 Diamonds", bonus: "530 + 80 Bonus", price: "Rs. 530 – Rs. 680" },
+    { name: "725 Diamonds", bonus: "Standard Pack", price: "Rs. 630 – Rs. 750" },
+    { name: "850 Diamonds", bonus: "Standard Pack", price: "Rs. 730 – Rs. 860" },
+    { name: "965 Diamonds", bonus: "Standard Pack", price: "Rs. 845 – Rs. 980" },
+    { name: "1,090 – 1,240 Diamonds", bonus: "1060 + Bonus", price: "Rs. 955 – Rs. 1,360" }
+  ];
+
+  const memberships = [
+    { name: "Weekly Membership", bonus: "~450 Diamonds total (7 days)", price: "Rs. 215 – Rs. 250" },
+    { name: "Monthly Membership", bonus: "~2,600 Diamonds total (30 days)", price: "Rs. 1,100 – Rs. 1,350" }
+  ];
+
+  let selectedPack = null;
+
+  function renderCards(items, containerId) {
+    const container = document.getElementById(containerId);
+    items.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "pack-card";
+      card.innerHTML = `
+        <div>
+          <div class="pack-title">${item.name}</div>
+          <div class="pack-bonus">${item.bonus}</div>
+        </div>
+        <div class="pack-price">${item.price}</div>
+      `;
+      card.onclick = () => selectPack(card, item);
+      container.appendChild(card);
+    });
+  }
+
+  function renderPriceTable(allItems) {
+    const tbody = document.getElementById("price-table-body");
+    allItems.forEach((item) => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td><strong>${item.name}</strong></td>
+        <td>${item.bonus}</td>
+        <td class="price-col">${item.price}</td>
+      `;
+      tbody.appendChild(row);
+    });
+  }
+
+  function selectPack(cardElement, item) {
+    document.querySelectorAll(".pack-card").forEach(c => c.classList.remove("selected"));
+    cardElement.classList.add("selected");
+    selectedPack = item;
+    document.getElementById("selected-display").innerHTML = `
+      <div>Selected Pack: <strong>${item.name}</strong></div>
+      <div class="topup-price-badge" id="topup-price-display">Top-Up Price: ${item.price}</div>
+    `;
+  }
+
+  function getOrderMessage() {
+    const uid = document.getElementById("uid").value.trim();
+    const ign = document.getElementById("ign").value.trim();
+    const payment = document.getElementById("payment").value;
+
+    if (!selectedPack) {
+      alert("Please select a Diamond Pack or Membership first!");
+      return null;
+    }
+    if (!uid) {
+      alert("Please enter your Free Fire Player UID!");
+      return null;
+    }
+
+    return `Hello! I want to order a Top-Up (All Over Nepal):\n\n` +
+           `💎 *Pack:* ${selectedPack.name}\n` +
+           `💰 *Top-Up Price:* ${selectedPack.price}\n` +
+           `🆔 *Player UID:* ${uid}\n` +
+           (ign ? `👤 *IGN:* ${ign}\n` : ``) +
+           `💳 *Payment:* ${payment}\n\n` +
+           `Please send your ${payment} QR / number for payment.`;
+  }
+
+  function orderWhatsApp() {
+    const msg = getOrderMessage();
+    if (!msg) return;
+    const url = `https://wa.me/${SELLER_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    window.open(url, "_blank");
+  }
+
+  function copyOrder() {
+    const msg = getOrderMessage();
+    if (!msg) return;
+    navigator.clipboard.writeText(msg.replace(/\*/g, "")).then(() => {
+      alert("Order details copied! You can paste and send it on WhatsApp (9767417628).");
+    });
+  }
+
+  renderCards(diamondPacks, "diamond-grid");
+  renderCards(memberships, "membership-grid");
+  renderPriceTable([...diamondPacks, ...memberships]);
+</script>
+
+</body>
+</html>
